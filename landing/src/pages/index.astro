@@ -1,0 +1,222 @@
+---
+import Base from "../layouts/Base.astro";
+import Documento from "../components/Documento.astro";
+
+const features = [
+  {
+    title: "Tus clientes, de un vistazo",
+    body: "Contactos, lo que te han comprado este año, lo que te deben y lo último que ha pasado con cada uno.",
+  },
+  {
+    title: "Factura en un minuto",
+    body: "Prepara la factura, revísala y envíala. SAFI se encarga de la numeración y de cumplir con Hacienda.",
+  },
+  {
+    title: "Haz una foto y listo",
+    body: "Fotografía las facturas que recibes y SAFI rellena los datos y las guarda donde toca.",
+  },
+];
+
+---
+<Base
+  title="SAFI · Clientes, facturas y documentos"
+  description="SAFI: tus clientes, tus facturas y tus documentos en un solo sitio."
+>
+  <nav class="floating-nav" id="floating-nav" aria-label="Principal">
+    <div class="nav">
+      <a href="#funciones">Funciones</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn btn-primary" href="#acceso">Acceder</a>
+  </nav>
+
+  <main>
+    <section class="hero-stage">
+      <span class="hero-watermark" aria-hidden="true">SAFI</span>
+
+      <div class="hero-copy">
+        <h1 class="hero-title" aria-label="SAFI"><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">F</span><span aria-hidden="true" style="--i:3">I</span></h1>
+      </div>
+
+      <div class="hero-phone-wrap">
+        <img class="hero-hand" src="/hero-mano.webp" alt="Mano sujetando un móvil con SAFI abierto en la pantalla de captura de factura" width="1091" height="1441" fetchpriority="high" />
+      </div>
+    </section>
+
+    <div class="organic-band" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 40 H640 A80 80 0 0 1 720 120 A80 80 0 0 1 800 40 H1440 V120 H0 Z" fill="#3F6B67" />
+      </svg>
+    </div>
+
+    <section class="screen sheet" id="funciones">
+      <div class="wrap">
+        <header class="feat-header scan-in">
+          <h2 class="section-title">Todo lo que necesitas</h2>
+          <p class="section-lead">Clientes, facturas y documentos conectados entre sí, para saber siempre qué debes, qué te deben y dónde está cada papel.</p>
+        </header>
+        <div class="feat scan-in" id="feat">
+          <ol class="feat-list" role="tablist" aria-label="Funciones de SAFI">
+            {features.map((f, i) => (
+              <li>
+                <button class={`feat-item${i === 0 ? " active" : ""}`} role="tab" aria-selected={i === 0 ? "true" : "false"} data-i={i}>
+                  <span class="feat-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="feat-copy">
+                    <span class="feat-title">{f.title}</span>
+                    <span class="feat-body">{f.body}</span>
+                  </span>
+                  <span class="feat-progress" aria-hidden="true"></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <div class="feat-stage" aria-hidden="true">
+            <span class="feat-bignum" id="feat-bignum">01</span>
+
+            <div class="feat-scene active" data-i="0">
+              <svg class="scene-svg" viewBox="0 0 320 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="30" y="40" width="260" height="300" rx="6" class="ink" stroke-width="5" />
+                <circle cx="78" cy="94" r="22" class="ink" stroke-width="4" />
+                <path d="M114 86 H230" class="lit" stroke-width="7" />
+                <path d="M114 106 H190" class="ink" stroke-width="4" />
+                <rect x="54" y="140" width="98" height="58" rx="4" class="ink" stroke-width="3" />
+                <rect x="168" y="140" width="98" height="58" rx="4" class="ink" stroke-width="3" />
+                <path d="M68 160 H120 M68 180 H136" class="ink" stroke-width="4" />
+                <path d="M182 160 H230" class="ink" stroke-width="4" />
+                <path d="M54 226 H266 M54 256 H266 M54 286 H230" class="ink row" stroke-width="3" />
+              </svg>
+              <span class="scene-pill pill-red pill-a">1.240,00 € pendiente</span>
+              <span class="scene-pill pill-b">3 contactos</span>
+            </div>
+
+            <div class="feat-scene" data-i="1">
+              <svg class="scene-svg" viewBox="0 0 320 380" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="60" y="30" width="200" height="320" class="ink" stroke-width="5" />
+                <path d="M86 70 H170" class="lit" stroke-width="7" />
+                <path d="M86 112 H234 M86 136 H234" class="ink" stroke-width="3" />
+                <path d="M86 176 H234 M86 200 H234 M86 224 H210" class="ink write" stroke-width="5" />
+                <path d="M170 280 H234" class="lit" stroke-width="7" />
+              </svg>
+              <span class="scene-stamp"><span class="stamp-draft">BORRADOR</span><span class="stamp-final">F-000124</span></span>
+              <span class="scene-pill pill-b pill-sent">✓ Enviada</span>
+            </div>
+
+            <div class="feat-scene" data-i="2">
+              <Documento />
+              <span class="scene-pill pill-b pill-read">Datos leídos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="organic-band organic-band-close" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 40 H640 A80 80 0 0 1 720 120 A80 80 0 0 1 800 40 H1440 V120 H0 Z" fill="#3F6B67" />
+      </svg>
+    </div>
+
+    <section class="screen contact" id="contacto">
+      <div class="wrap">
+        <div class="shots" id="shots" aria-hidden="true">
+          <span class="shot shot-back"><img src="/mockups/panel.webp" alt="" width="1282" height="905" loading="lazy" /></span>
+          <span class="shot shot-mid"><img src="/mockups/clientes.webp" alt="" width="1282" height="905" loading="lazy" /></span>
+          <span class="shot shot-front"><span class="shot-inner scan-in"><img src="/mockups/ficha.webp" alt="" width="1282" height="905" loading="lazy" /></span></span>
+          <span class="shot-alert"><span class="dot"></span>1.240,00 € pendiente de cobro</span>
+        </div>
+        <div class="cta scan-in">
+          <div>
+            <h2>¿Quieres probar <span class="accent">SAFI</span>?</h2>
+            <p>Cuéntanos qué tipo de negocio tienes y te avisamos cuando haya acceso.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:hola@safi.example">Escribir</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    SAFI · Proyecto de Trabajo Fin de Grado.
+  </footer>
+
+  <script>
+    // Cada bloque se "escanea" al entrar en pantalla, como el documento
+    const scanned = document.querySelectorAll(".scan-in");
+    if ("IntersectionObserver" in window) {
+      // Se observa el contenedor de cada bloque: el bloque oculto con clip-path no cuenta como visible
+      const targets = new Map<Element, Element[]>();
+      scanned.forEach((el) => {
+        const parent = el.parentElement;
+        if (parent) targets.set(parent, [...(targets.get(parent) ?? []), el]);
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { targets.get(e.target)?.forEach((el) => el.classList.add("in")); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.2 });
+      targets.forEach((_, parent) => io.observe(parent));
+    } else {
+      scanned.forEach((el) => el.classList.add("in"));
+    }
+
+    // Tarjetas del contacto: se inclinan hacia el ratón y el borde se ilumina en esa zona
+    const canTilt = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    if (canTilt) {
+      document.querySelectorAll(".shot").forEach((card) => {
+        const el = card as HTMLElement;
+        el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          const x = (ev.clientX - r.left) / r.width;
+          const y = (ev.clientY - r.top) / r.height;
+          el.style.setProperty("--mx", `${x * 100}%`);
+          el.style.setProperty("--my", `${y * 100}%`);
+          el.style.setProperty("--ry", `${(x - 0.5) * 12}deg`);
+          el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+          el.classList.add("lit");
+        });
+        el.addEventListener("pointerleave", () => {
+          el.style.setProperty("--ry", "0deg");
+          el.style.setProperty("--rx", "0deg");
+          el.classList.remove("lit");
+        });
+      });
+    }
+
+    // Contacto: cuando termina de escanearse la pantalla central, las otras se abren como cartas
+    const shots = document.getElementById("shots");
+    const frontInner = shots?.querySelector(".shot-inner");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (shots && (reduce || !frontInner)) shots.classList.add("fanned");
+    frontInner?.addEventListener("animationend", (ev) => {
+      if ((ev as AnimationEvent).animationName === "block-reveal") shots?.classList.add("fanned");
+    });
+
+    // Funciones: cada punto muestra su escena; avanzan solos y se pueden elegir
+    const feat = document.getElementById("feat");
+    if (feat) {
+      const items = [...feat.querySelectorAll<HTMLButtonElement>(".feat-item")];
+      const scenes = [...feat.querySelectorAll<HTMLElement>(".feat-scene")];
+      const bignum = document.getElementById("feat-bignum");
+      let current = 0;
+      let timer: number | undefined;
+      const show = (i: number) => {
+        current = i;
+        items.forEach((it, k) => { it.classList.toggle("active", k === i); it.setAttribute("aria-selected", String(k === i)); });
+        scenes.forEach((s, k) => s.classList.toggle("active", k === i));
+        if (bignum) bignum.textContent = String(i + 1).padStart(2, "0");
+      };
+      const auto = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const start = () => { if (auto) { clearInterval(timer); timer = window.setInterval(() => show((current + 1) % items.length), 6000); } };
+      items.forEach((it, k) => it.addEventListener("click", () => { show(k); start(); }));
+      feat.addEventListener("mouseenter", () => { clearInterval(timer); feat.classList.add("paused"); });
+      feat.addEventListener("mouseleave", () => { feat.classList.remove("paused"); start(); });
+      start();
+    }
+
+    const nav = document.getElementById("floating-nav");
+    const onScroll = () => nav?.classList.toggle("compact", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</Base>

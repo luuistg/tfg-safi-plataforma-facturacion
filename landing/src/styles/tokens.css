@@ -1,0 +1,27 @@
+/* Tokens de identidad visual de SAFI. Fuente: docs/identidad-visual.md */
+:root {
+  --color-bg: #F6F3EC;
+  --color-sheet: #FCFBF8;
+  --color-card: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-border-control: #D1D5DB;
+  --color-text: #1F2328;
+  --color-text-2: #4B5563;
+  --color-text-3: #6B7280;
+  --color-teal: #3F6B67;
+  --color-teal-soft: #E3EDEC;
+  --color-pending-bg: #F3E9D2;
+  --color-pending-text: #6B5B3E;
+  --color-overdue-bg: #FBE7EA;
+  --color-overdue-text: #C81E36;
+  --color-accent: #C81E36;
+  --color-draft-bg: #E5E7EB;
+  --color-draft-text: #374151;
+
+  --radius-control: 4px;
+  --radius-tag: 2px;
+  --radius-sheet: 16px;
+
+  --font-family: "Manrope", system-ui, sans-serif;
+  --shadow-sheet: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.08);
+}
