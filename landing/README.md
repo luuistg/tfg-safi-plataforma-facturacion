@@ -1,6 +1,6 @@
-# SAFI · Landing pública
+# SAFTED · Landing pública
 
-Página pública de presentación de SAFI. Es independiente de la aplicación (`frontend/`): no tiene sesión, se despliega aparte y usa las mismas variables de identidad visual.
+Página pública de presentación de SAFTED. Es independiente de la aplicación (`frontend/`): no tiene sesión, se despliega aparte y usa las mismas variables de identidad visual.
 
 ## Stack
 
@@ -26,4 +26,4 @@ npm run preview  # sirve el build
 ## Notas
 
 - Las funciones marcadas como "En desarrollo" no deben presentarse como disponibles hasta que se completen.
-- El correo de contacto (`hola@safi.example`) y el dominio de `astro.config.mjs` son de ejemplo y hay que sustituirlos.
+- El correo de contacto (`hola@safted.example`) y el dominio de `astro.config.mjs` son de ejemplo y hay que sustituirlos.

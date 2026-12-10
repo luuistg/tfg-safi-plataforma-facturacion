@@ -9,18 +9,18 @@ const features = [
   },
   {
     title: "Factura en un minuto",
-    body: "Prepara la factura, revísala y envíala. SAFI se encarga de la numeración y de cumplir con Hacienda.",
+    body: "Prepara la factura, revísala y envíala. SAFTED se encarga de la numeración y de cumplir con Hacienda.",
   },
   {
     title: "Haz una foto y listo",
-    body: "Fotografía las facturas que recibes y SAFI rellena los datos y las guarda donde toca.",
+    body: "Fotografía las facturas que recibes y SAFTED rellena los datos y las guarda donde toca.",
   },
 ];
 
 ---
 <Base
-  title="SAFI · Clientes, facturas y documentos"
-  description="SAFI: tus clientes, tus facturas y tus documentos en un solo sitio."
+  title="SAFTED · Clientes, facturas y documentos"
+  description="SAFTED: tus clientes, tus facturas y tus documentos en un solo sitio."
 >
   <nav class="floating-nav" id="floating-nav" aria-label="Principal">
     <div class="nav">
@@ -32,14 +32,14 @@ const features = [
 
   <main>
     <section class="hero-stage">
-      <span class="hero-watermark" aria-hidden="true">SAFI</span>
+      <span class="hero-watermark" aria-hidden="true">SAFTED</span>
 
       <div class="hero-copy">
-        <h1 class="hero-title" aria-label="SAFI"><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">F</span><span aria-hidden="true" style="--i:3">I</span></h1>
+        <h1 class="hero-title" aria-label="SAFTED"><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">F</span><span aria-hidden="true" style="--i:3">T</span><span aria-hidden="true" style="--i:4">E</span><span aria-hidden="true" style="--i:5">D</span></h1>
       </div>
 
       <div class="hero-phone-wrap">
-        <img class="hero-hand" src="/hero-mano.webp" alt="Mano sujetando un móvil con SAFI abierto en la pantalla de captura de factura" width="1091" height="1441" fetchpriority="high" />
+        <img class="hero-hand" src="/hero-mano.webp" alt="Mano sujetando un móvil con SAFTED abierto en la pantalla de captura de factura" width="1091" height="1441" fetchpriority="high" />
       </div>
     </section>
 
@@ -56,7 +56,7 @@ const features = [
           <p class="section-lead">Clientes, facturas y documentos conectados entre sí, para saber siempre qué debes, qué te deben y dónde está cada papel.</p>
         </header>
         <div class="feat scan-in" id="feat">
-          <ol class="feat-list" role="tablist" aria-label="Funciones de SAFI">
+          <ol class="feat-list" role="tablist" aria-label="Funciones de SAFTED">
             {features.map((f, i) => (
               <li>
                 <button class={`feat-item${i === 0 ? " active" : ""}`} role="tab" aria-selected={i === 0 ? "true" : "false"} data-i={i}>
@@ -127,17 +127,17 @@ const features = [
         </div>
         <div class="cta scan-in">
           <div>
-            <h2>¿Quieres probar <span class="accent">SAFI</span>?</h2>
+            <h2>¿Quieres probar <span class="accent">SAFTED</span>?</h2>
             <p>Cuéntanos qué tipo de negocio tienes y te avisamos cuando haya acceso.</p>
           </div>
-          <a class="btn btn-primary" href="mailto:hola@safi.example">Escribir</a>
+          <a class="btn btn-primary" href="mailto:hola@safted.example">Escribir</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer wrap">
-    SAFI · Proyecto de Trabajo Fin de Grado.
+    SAFTED · Proyecto de Trabajo Fin de Grado.
   </footer>
 
   <script>
