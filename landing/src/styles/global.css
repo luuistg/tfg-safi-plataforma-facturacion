@@ -599,3 +599,58 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) {
   .shots .shot-back, .shots .shot-mid, .shot-alert { transition: none; }
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 700px) {
+  .wrap { padding: 0 18px; }
+
+  /* Navegación: se mantienen los enlaces, más pequeños y pegados al borde */
+  .floating-nav {
+    top: 10px; width: calc(100vw - 20px); gap: 10px; padding: 6px 6px 6px 16px;
+  }
+  .floating-nav.compact { top: 8px; width: calc(100vw - 32px); padding: 5px 5px 5px 14px; opacity: 0.7; }
+  .floating-nav .nav { gap: 14px; font-size: 13px; }
+  .floating-nav .nav a:not(.btn) { display: inline; }
+  .floating-nav .btn { padding: 8px 14px; font-size: 13px; }
+
+  /* Separadores: el recorte central conserva su tamaño real y se ve completo en lugar de aplastarse */
+  .organic-band { overflow: hidden; }
+  .organic-band svg { width: 1440px; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+  .organic-band-close svg { transform: translateX(-50%) scaleY(-1); }
+
+  /* Secciones: menos aire y sin forzar la altura completa */
+  .screen { min-height: auto; padding: 56px 0 64px; }
+  .sheet { padding-bottom: 40px; }
+
+  /* Hero */
+  .hero-stage { min-height: 100svh; }
+  .hero-copy { padding-top: 84px; }
+  .hero-phone-wrap { width: min(74vw, 340px); margin-top: 20px; }
+  .hero-watermark { top: 55%; }
+
+  /* Funciones */
+  .feat-header { margin-bottom: 24px; }
+  .feat-header .section-title { font-size: 30px; }
+  .section-lead { font-size: 15px; }
+  .feat { gap: 24px; }
+  .feat-item { padding: 14px 14px; gap: 14px; }
+  .feat-num { min-width: 34px; font-size: 22px; }
+  .feat-title { font-size: 17px; }
+  .feat-stage { width: min(100%, 360px); margin: 0 auto; }
+  .feat-scene .doc-wrap { width: min(62vw, 260px); }
+  .feat-bignum { font-size: 90px; }
+  .scene-pill { font-size: 12px; padding: 6px 11px; }
+  .scene-stamp { font-size: 12px; right: 10%; }
+
+  /* Contacto */
+  .shots { margin-bottom: -28px; }
+  .shot-alert { font-size: 11px; padding: 6px 10px; right: 2%; bottom: 10%; }
+  .cta { padding: 22px; flex-direction: column; align-items: stretch; text-align: left; gap: 18px; }
+  .cta h2 { font-size: 20px; }
+  .cta .btn { text-align: center; }
+}
+
+@media (max-width: 380px) {
+  .floating-nav .nav { gap: 10px; font-size: 12px; }
+  .floating-nav { padding-left: 12px; }
+}
